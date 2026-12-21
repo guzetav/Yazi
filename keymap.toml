@@ -1,0 +1,9 @@
+[[mgr.prepend_keymap]]
+on   = "<Enter>"
+run  = "plugin smart-enter"
+desc = "Masuk folder atau buka file"
+
+[[mgr.prepend_keymap]]
+on   = "z"
+run  = 'shell --block -- f=$(plocate -r "" | fzf --exact --tiebreak=index) && ya emit reveal "$f"'
+desc = "Cari file dari index plocate"

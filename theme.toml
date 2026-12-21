@@ -1,0 +1,80 @@
+# ==========================================================================
+# Variant: Gruvbox Dark Custom (Retro Groove + Rainbow Accent)
+# ==========================================================================
+
+[manager]
+# Menggunakan warna 'base' (#282828) untuk BG dan 'text' (#ebdbb2) untuk FG
+cwd = { fg = "#8ec07c" } # foam
+
+# File & Folder biasa
+hovered         = { fg = "#282828", bg = "#fabd2f", bold = true } # text hitam di atas gold
+preview_hovered = { underline = true }
+
+# Border panel menggunakan warna campuran (Simulasi Pelangi/Aksen)
+border_symbol = "│"
+border_style  = { fg = "#fe8019" } # rose/orange sebagai border utama
+
+[status]
+# Bagian Status Bar di bawah
+separator_open  = ""
+separator_close = ""
+
+# Efek Pelangi/Gradient di Status Bar (Memetakan warna dari kiri ke kanan)
+mode_normal = { fg = "#282828", bg = "#b8bb26", bold = true } # pine (hijau)
+mode_select = { fg = "#282828", bg = "#fe8019", bold = true } # rose (oranye)
+mode_unset  = { fg = "#282828", bg = "#d3869b", bold = true } # iris (ungu)
+
+permissions = { fg = "#a89984" } # subtle
+
+[select]
+# Tampilan menu seleksi/pop-up
+border   = { fg = "#fabd2f" } # gold
+active   = { fg = "#fe8019", bold = true } # rose
+inactive = { fg = "#ebdbb2" } # text
+
+[input]
+# Tampilan kotak input / Prompt (Sudah diubah ke Gruvbox, Biru dihilangkan)
+border   = { fg = "#8ec07c" } # foam
+title    = { fg = "#fabd2f", bold = true } # Diubah ke 'gold' (Kuning Gruvbox)
+value    = { fg = "#ebdbb2" } # Diubah ke 'text' (Krem hangat Gruvbox)
+selected = { bg = "#504945" } # overlay (Abu-abu gelap saat memblok teks)
+
+[completion]
+# Tampilan auto-complete / saran ketikan
+border   = { fg = "#d3869b" } # iris
+active   = { fg = "#282828", bg = "#fabd2f", bold = true } # teks gelap di atas kuning gold
+inactive = { fg = "#ebdbb2" }
+
+# ==========================================================================
+# Pewarnaan Jenis File (Filetypes) - Efek Pelangi Gruvbox
+# ==========================================================================
+
+[filetype]
+rules = [
+    # 1. Direktori / Folder -> Menggunakan 'url' untuk mendeteksi folder
+    { url = "*/", fg = "#a89984", bold = true },
+
+    # 2. File Media (Gambar/Video) -> Efek 'love' (merah)
+    { mime = "image/*", fg = "#fb4934" },
+    { mime = "video/*", fg = "#fb4934" },
+
+    # 3. Audio / Musik -> Efek 'rose' (oranye)
+    { mime = "audio/*", fg = "#fe8019" },
+
+    # 4. Dokumen (PDF, Docx, dll) -> Efek 'gold' (kuning)
+    { mime = "application/pdf", fg = "#fabd2f" },
+    { mime = "text/*", fg = "#fabd2f" },
+
+    # 5. File Arsip (Zip, Tar, Rar) -> Efek 'pine' (hijau)
+    { mime = "application/*zip", fg = "#b8bb26" },
+    { mime = "application/x-tar", fg = "#b8bb26" },
+
+    # 6. Aplikasi / Executable -> Efek 'foam' (aqua/cyan)
+    { mime = "application/x-executable", fg = "#8ec07c" },
+    
+    # 7. File Konfigurasi (JSON, TOML, YAML) -> Efek 'iris' (ungu)
+    { url = "*.toml", fg = "#d3869b" },
+    { url = "*.json", fg = "#d3869b" },
+    { url = "*.yaml", fg = "#d3869b" },
+    { url = "*.yml", fg = "#d3869b" },
+]
