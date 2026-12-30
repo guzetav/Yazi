@@ -2,12 +2,12 @@
 # Variant: Gruvbox Dark Custom (Retro Groove + Rainbow Accent)
 # ==========================================================================
 
-[manager]
+[mgr]
 # Menggunakan warna 'base' (#282828) untuk BG dan 'text' (#ebdbb2) untuk FG
 cwd = { fg = "#8ec07c" } # foam
 
 # File & Folder biasa
-hovered         = { fg = "#282828", bg = "#fabd2f", bold = true } # text hitam di atas gold
+hovered         = { fg = "#fabd2f", bold = true } # text hitam di atas gold
 preview_hovered = { underline = true }
 
 # Border panel menggunakan warna campuran (Simulasi Pelangi/Aksen)
@@ -45,6 +45,11 @@ border   = { fg = "#d3869b" } # iris
 active   = { fg = "#282828", bg = "#fabd2f", bold = true } # teks gelap di atas kuning gold
 inactive = { fg = "#ebdbb2" }
 
+[indicator]
+parent = { fg = "#a89984" }
+current = { fg = "#fabd2f", bold = true }
+preview = { underline = true }
+padding = { open = "", close = "" }
 # ==========================================================================
 # Pewarnaan Jenis File (Filetypes) - Efek Pelangi Gruvbox
 # ==========================================================================

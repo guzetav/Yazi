@@ -2,13 +2,14 @@
 nano = [
   { run = "sudo nano %s", block = true, desc = "Edit dengan Nano" },
 ]
-# Audio: diputar di media player mini shell (chip di sebelah jam)
 play = [
   { run = 'quickshell ipc call player play %s1', orphan = true, desc = "Play di shell", for = "unix" },
 ]
-# Video: mpv biasa
-video = [
-  { run = "mpv %s", orphan = true, desc = "Play video dengan mpv", for = "unix" },
+mpv = [
+  { run = 'mpv %s', orphan = true, desc = "Putar dengan mpv", for = "unix" },
+]
+pix = [
+  { run = 'pix %s', orphan = true, desc = "Buka dengan Pix", for = "unix" },
 ]
 
 [open]
@@ -16,11 +17,12 @@ prepend_rules = [
   { mime = "text/*", use = "nano" },
   { url = "*.toml", use = "nano" },
   { url = "*.json", use = "nano" },
-  # Video dicek lebih dulu supaya tidak masuk ke player audio
-  { url = "*.{mp4,mkv,webm,avi,mov,flv,wmv,m4v,mpg,mpeg,ts}", use = [ "video", "reveal" ] },
-  { mime = "video/*", use = [ "video", "reveal" ] },
   { url = "*.{mp3,flac,ogg,wav,m4a,aac,opus,wma}", use = [ "play", "reveal" ] },
   { mime = "audio/*", use = [ "play", "reveal" ] },
+  { mime = "video/*", use = [ "mpv", "reveal" ] },
+  { url = "*.{mp4,mkv,webm,avi,mov,flv,wmv,m4v}", use = [ "mpv", "reveal" ] },
+  { mime = "image/*", use = [ "pix", "reveal" ] },
+  { url = "*.{jpg,jpeg,png,gif,webp,bmp,tiff,avif,heic,svg}", use = [ "pix", "reveal" ] },
   { url = "*", use = [ "edit", "open", "reveal" ] },
 ]
 
@@ -31,3 +33,6 @@ prepend_previewers = [
 prepend_preloaders = [
   { mime = "{audio,video,image}/*", run = "mediainfo" },
 ]
+
+[preview]
+image_filter = "lanczos3"
